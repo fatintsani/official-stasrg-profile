@@ -1,0 +1,796 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #0AB600;
+  --color-secondary: #166000;
+  --color-third: #416442;
+  --color-light: #FFFFFF;
+  --color-dark: #000000;
+
+  --color-brand-primary: #0AB600;
+  --color-brand-secondary: #166000;
+  --color-brand-third: #416442;
+  --color-brand-light: #FFFFFF;
+  --color-brand-dark: #000000;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-plus-jakarta-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #000000;
+  --surface-card: #FFFFFF;
+  --surface-border: #416442;
+  
+  /* Strict 5-Color Official Palette:
+     - primary:   #0AB600 (Vibrant Brand Green)
+     - secondary: #166000 (Dark Forest Green)
+     - third:     #416442 (Sage / Olive Green Accent)
+     - light:     #FFFFFF (Pure White)
+     - dark:      #000000 (Pure Black)
+  */
+  --color-primary: #0AB600;
+  --color-secondary: #166000;
+  --color-third: #416442;
+  --color-light: #FFFFFF;
+  --color-dark: #000000;
+
+  --brand-main: #0AB600;
+  --brand-dark: #166000;
+  --brand-muted: #416442;
+  --brand-white: #FFFFFF;
+  --brand-black: #000000;
+  
+  --brand-main-hover: #166000;
+  --brand-main-deep: #166000;
+  --brand-main-soft: #FFFFFF;
+  
+  --font-plus-jakarta-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --surface-card: #000000;
+  --surface-border: #416442;
+  --brand-main-soft: #000000;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Completely Hide Scrollbars Globally across all browsers while preserving scrollability */
+html,
+body,
+* {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
+}
+
+*::-webkit-scrollbar,
+::-webkit-scrollbar,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Utility to hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* ==========================================================================
+   Modern Dark Soft UI / Neumorphism Button System
+   ========================================================================== */
+
+/* ==========================================================================
+   Modern Dark Soft UI / Neumorphism Button System
+   ========================================================================== */
+
+/* 1. Primary Vibrant Green Soft UI Button */
+.btn-soft-primary,
+.btn-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  background-color: #0AB600;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-primary:hover,
+.btn-pill-primary:hover {
+  background-color: #0EB804;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-soft-primary:active,
+.btn-pill-primary:active {
+  background-color: #166000;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(10, 182, 0, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+/* 2. Modern Dark Soft UI / Neumorphic Pill Button */
+.btn-soft-dark,
+.btn-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  background-color: #181D24;
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-dark:hover,
+.btn-pill-dark:hover {
+  background-color: #222832;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-soft-dark:active,
+.btn-pill-dark:active {
+  background-color: #12151B;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(0) scale(0.98);
+}
+
+/* 3. Forest Green Secondary Soft UI Button */
+.btn-soft-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  background-color: #166000;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(22, 96, 0, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-soft-secondary:hover {
+  background-color: #1C7502;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 5px rgba(22, 96, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-soft-secondary:active {
+  background-color: #104500;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(0) scale(0.98);
+}
+
+/* 4. Neutral Outline Soft UI Button */
+.btn-soft-outline,
+.btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.dark .btn-soft-outline,
+.dark .btn-pill-outline {
+  background-color: #12171E;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.btn-soft-outline:hover,
+.btn-pill-outline:hover {
+  border-color: #0AB600;
+  color: #0AB600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+.dark .btn-soft-outline:hover,
+.dark .btn-pill-outline:hover {
+  background-color: #1A222C;
+  border-color: #0AB600;
+  color: #0AB600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-soft-outline:active,
+.btn-pill-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 5. Circular Icon Soft UI Button */
+.btn-soft-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-color: #181D24;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-icon:hover {
+  background-color: #222832;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-soft-icon:active {
+  background-color: #12151B;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(0) scale(0.96);
+}
+
+/* 6. Card Buttons (Compact Soft UI / Neumorphism, strictly maintaining original card dimensions) */
+.btn-card-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: #0AB600;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn-card-primary:hover {
+  background-color: #0EB804;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-card-primary:active {
+  background-color: #166000;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(10, 182, 0, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-card-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: #181D24;
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn-card-dark:hover {
+  background-color: #222832;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-card-dark:active {
+  background-color: #12151B;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-card-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: #F8FAFC;
+  color: #0F172A;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dark .btn-card-outline {
+  background-color: #12171E;
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.btn-card-outline:hover {
+  border-color: #0AB600;
+  color: #0AB600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+.dark .btn-card-outline:hover {
+  background-color: #1A222C;
+  border-color: #0AB600;
+  color: #0AB600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-card-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 7. Rounded-XL and Rounded-2XL Soft UI Buttons (Hero / Detail Sections) */
+.btn-soft-primary-2xl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  background-color: #0AB600;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-primary-2xl:hover {
+  background-color: #0EB804;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-soft-primary-2xl:active {
+  background-color: #166000;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(10, 182, 0, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-soft-dark-2xl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  background-color: #181D24;
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-dark-2xl:hover {
+  background-color: #222832;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-soft-dark-2xl:active {
+  background-color: #12151B;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  transform: translateY(0) scale(0.98);
+}
+
+/* White Pill Soft UI Button */
+.btn-soft-light-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  background-color: #FFFFFF;
+  color: #0AB600;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 5px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn-soft-light-pill:hover {
+  background-color: #F8FAFC;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 5px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.btn-soft-light-pill:active {
+  background-color: #F1F5F9;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+  transform: translateY(0) scale(0.98);
+}
+
+/* 8. Soft UI Form Submit & Generic Buttons */
+button[type="submit"]:not(.btn-unstyled),
+.btn-soft-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  background-color: #0AB600;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(10, 182, 0, 0.28);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button[type="submit"]:not(.btn-unstyled):hover,
+.btn-soft-submit:hover {
+  background-color: #0EB804;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(10, 182, 0, 0.28);
+  transform: translateY(-1px);
+}
+
+button[type="submit"]:not(.btn-unstyled):active,
+.btn-soft-submit:active {
+  background-color: #166000;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  transform: translateY(0) scale(0.98);
+}
+
+button[type="submit"]:disabled,
+.btn-soft-submit:disabled,
+button:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 9. Soft UI Input Focus */
+input:focus, select:focus, textarea:focus {
+  border-color: #0AB600 !important;
+  box-shadow: 0 0 0 1px #0AB600, inset 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Global button focus accessibility */
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #0AB600;
+  outline-offset: 2px;
+}
+
+/* Rich Text Editor Styling */
+.rich-text-content {
+  outline: none;
+}
+.rich-text-content.empty-editor::before {
+  content: attr(data-placeholder);
+  color: rgba(120, 120, 120, 0.6);
+  pointer-events: none;
+  display: block;
+}
+.rich-text-content h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.rich-text-content h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.rich-text-content h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+.rich-text-content p {
+  margin-bottom: 0.5rem;
+}
+.rich-text-content ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.rich-text-content ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.rich-text-content li {
+  margin-bottom: 0.2rem;
+}
+.rich-text-content blockquote {
+  border-left: 3px solid #0AB600;
+  padding-left: 0.75rem;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+.rich-text-content a {
+  color: #0AB600;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Custom Select & Dropdown Styling
+   ========================================================================== */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230AB600' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.85rem;
+  padding-right: 2.25rem;
+  cursor: pointer;
+  border-radius: 1rem;
+  color-scheme: light dark;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+select.bg-transparent {
+  background-image: none !important;
+  padding-right: 0.5rem !important;
+}
+
+select:hover {
+  border-color: rgba(10, 182, 0, 0.5);
+}
+
+select:focus {
+  outline: none;
+  border-color: #0AB600 !important;
+  box-shadow: 0 0 0 3px rgba(10, 182, 0, 0.18) !important;
+}
+
+select option {
+  background-color: #FFFFFF;
+  color: #000000;
+  padding: 10px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.dark select option,
+html.dark select option,
+body.dark select option {
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background: #0AB600 !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   Comprehensive Accessibility (A11y) Engine
+   ========================================================================== */
+
+/* 1. Global Font Scaling */
+html {
+  font-size: calc(16px * var(--a11y-font-scale, 1));
+}
+
+body {
+  line-height: var(--a11y-line-height, normal) !important;
+  letter-spacing: var(--a11y-letter-spacing, normal) !important;
+  text-align: var(--a11y-text-align, initial) !important;
+}
+
+/* 2. Font Family Overrides */
+[data-a11y-font="dyslexic"],
+[data-a11y-font="dyslexic"] * {
+  font-family: "Comic Sans MS", "OpenDyslexic", "Lexend", cursive, sans-serif !important;
+}
+
+[data-a11y-font="serif"],
+[data-a11y-font="serif"] * {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif !important;
+}
+
+[data-a11y-font="sans"],
+[data-a11y-font="sans"] * {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+[data-a11y-font="mono"],
+[data-a11y-font="mono"] * {
+  font-family: "JetBrains Mono", "Courier New", Courier, monospace !important;
+}
+
+/* 3. Contrast & Vision Filters */
+[data-a11y-contrast="high"] {
+  background-color: #000000 !important;
+  color: #FFFF00 !important;
+}
+
+[data-a11y-contrast="high"] body,
+[data-a11y-contrast="high"] main,
+[data-a11y-contrast="high"] section,
+[data-a11y-contrast="high"] div:not(#a11y-widget-panel):not(#a11y-widget-panel *) {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #FFFF00 !important;
+}
+
+[data-a11y-contrast="high"] h1,
+[data-a11y-contrast="high"] h2,
+[data-a11y-contrast="high"] h3,
+[data-a11y-contrast="high"] h4,
+[data-a11y-contrast="high"] strong {
+  color: #FFFF00 !important;
+}
+
+[data-a11y-contrast="inverted"] {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+[data-a11y-contrast="inverted"] img,
+[data-a11y-contrast="inverted"] video,
+[data-a11y-contrast="inverted"] iframe,
+[data-a11y-contrast="inverted"] #a11y-widget-panel,
+[data-a11y-contrast="inverted"] #a11y-widget-toggle {
+  filter: invert(100%) hue-rotate(180deg);
+}
+
+[data-a11y-contrast="grayscale"] {
+  filter: grayscale(100%);
+}
+
+[data-a11y-contrast="sepia"] {
+  filter: sepia(35%) brightness(95%);
+}
+
+/* 4. Highlight Clickable Links */
+[data-a11y-links="true"] a:not([class*="btn-"]):not([class*="btn"]) {
+  text-decoration: underline 3px #0AB600 !important;
+  text-underline-offset: 3px !important;
+  background-color: rgba(10, 182, 0, 0.12) !important;
+  color: #0AB600 !important;
+  font-weight: 700 !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+}
+
+/* 5. Large Mouse Cursor */
+[data-a11y-cursor="true"],
+[data-a11y-cursor="true"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4,4 L18,32 L22,22 L32,18 Z' fill='%23000000' stroke='%23FFFFFF' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"), auto !important;
+}
+
+/* 6. Reduced Motion / Pause Animations */
+[data-a11y-motion="reduced"] *,
+[data-a11y-motion="reduced"] *::before,
+[data-a11y-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+

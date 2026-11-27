@@ -1,0 +1,257 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/prisma-client"
+}
+
+enum Role {
+  ADMIN_LAB
+  USER_UMUM
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  username     String?  @unique
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER_UMUM)
+  nimNip       String?
+  institution  String?  @default("Fakultas Ilmu Terapan, Telkom University")
+  phone        String?
+  avatar       String?
+  authMethod   String   @default("password")
+  isVerified   Boolean  @default(false)
+  isApproved   Boolean  @default(false) // Wajib di-acc oleh Admin sebelum bisa login
+  isAdmin      Boolean  @default(false)
+  passkeyData  String?  @db.Text
+  joinedDate   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  otps   OtpVerification[]
+  resets PasswordReset[]
+
+  @@map("users")
+}
+
+model OtpVerification {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([email, code])
+  @@map("otp_verifications")
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  isUsed    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([token])
+  @@map("password_resets")
+}
+
+model ResearchProject {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  title             String
+  titleEn           String?
+  category          String // Pertahanan & Biomekanik, Biomedis & AI Vision, dll.
+  partner           String? // PT Pindad, TNI, Bio Farma, dll.
+  description       String   @db.Text
+  specs             String[] @default([])
+  status            String   @default("Active") // Active, Completed, In Review
+  image             String?
+  year              Int      @default(2025)
+  leadAuthor        String
+  teamMembers       String[] @default([])
+  tags              String[] @default([])
+  featured          Boolean  @default(false)
+  link              String?
+  standards         String?  @db.Text
+  impact            String?  @db.Text
+  trl               String?  @default("TRL Level 7 - 8 (Teruji Lapangan)")
+  facility          String?  @default("Lab STAS-RG Lt. 2 / Anechoic Chamber")
+  partnershipStatus String?  @default("Terbuka untuk Joint R&D & Lisensi")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("research_projects")
+}
+
+model Publication {
+  id           String   @id @default(cuid())
+  title        String
+  authors      String
+  year         Int
+  type         String // Journal, Conference, Book Chapter, Patent
+  venue        String // IEEE, Scopus Q1, etc.
+  doi          String?
+  link         String?
+  citations    Int      @default(0)
+  abstract     String?  @db.Text
+  indexing     String?  @default("Scopus / IEEE / SINTA Terakreditasi")
+  contribution String?  @db.Text
+  validation   String?  @db.Text
+  impact       String?  @db.Text
+  affiliation  String?  @default("CoE STAS-RG Telkom University")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("publications")
+}
+
+model News {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  titleEn     String?
+  category    String // Riset, Kerjasama, Prestasi, Event
+  excerpt     String   @db.Text
+  content     String   @db.Text
+  coverImage  String?
+  author      String   @default("Humas STAS-RG")
+  isPublished Boolean  @default(true)
+  publishedAt DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("news")
+}
+
+model Event {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  category         String // Open Mind, Research Workshop, Industrial Fellowship, dll.
+  description      String   @db.Text
+  speaker          String? // Pemateri / Mentor Program
+  eventDate        DateTime
+  timeString       String?  @default("09:00 - 12:00 WIB")
+  location         String // Gedung Selaru / Online Zoom
+  isOnline         Boolean  @default(false)
+  image            String?
+  documentationUrl String? // Link Dokumentasi / Materi Riset
+  registrationUrl  String?
+  maxSeats         Int      @default(100)
+  currentSeats     Int      @default(0)
+  status           String   @default("OPEN") // OPEN, CLOSED, UPCOMING, ACTIVE, COMPLETED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  registrations EventRegistration[]
+
+  @@map("events")
+}
+
+model EventRegistration {
+  id             String   @id @default(cuid())
+  ticketCode     String   @unique // e.g. STAS-EVT-2609-AB12
+  eventId        String
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  fullName       String
+  email          String
+  phone          String
+  institution    String // Instansi / Universitas / Perusahaan
+  studyProgram   String? // Program Studi (jika mahasiswa/dosen) atau Divisi/Unit (jika industri/umum)
+  occupation     String?  @default("Umum") // Mahasiswa, Dosen, Peneliti, Pegawai Industri, Umum
+  identityNumber String? // NIM / NIP / NIK
+  notes          String?  @db.Text // Pertanyaan / Harapan materi
+  status         String   @default("REGISTERED") // REGISTERED, ATTENDED, CANCELLED
+  registeredAt   DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([eventId, email]) // Mencegah duplikasi pendaftaran satu email per event
+  @@index([eventId])
+  @@index([ticketCode])
+  @@map("event_registrations")
+}
+
+model TeamMember {
+  id             String   @id @default(cuid())
+  name           String
+  title          String // Dr. Ir., S.T., M.T.
+  role           String // Ketua CoE STAS-RG, Peneliti Utama, Asisten Peneliti
+  category       String // Dosen Peneliti, Asisten Riset, Mahasiswa
+  bio            String?  @db.Text
+  photo          String?
+  email          String?
+  scholarUrl     String?
+  linkedinUrl    String?
+  githubUrl      String?
+  displayOrder   Int      @default(0)
+  projectIds     String[] @default([]) // IDs dari tabel ResearchProject yang terhubung langsung
+  publicationIds String[] @default([]) // IDs dari tabel Publication yang terhubung langsung
+  expertise      String[] @default([]) // Daftar fokus keahlian / riset
+  education      String[] @default([]) // Riwayat pendidikan akademik
+  awards         String[] @default([]) // Penghargaan / sertifikasi / paten
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("team_members")
+}
+
+model Partner {
+  id          String   @id @default(cuid())
+  name        String
+  category    String // BUMN Pertahanan, Industri Teknologi, Rumah Sakit & Kesehatan, Universitas
+  logoUrl     String
+  websiteUrl  String?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("partners")
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model CollaborationProposal {
+  id               String   @id @default(cuid())
+  trackingCode     String   @unique // e.g. PROP-2609-AB12
+  type             String // INDUSTRY_PARTNERSHIP, RESEARCH_INTERNSHIP, JOINT_STUDY, CONSULTING
+  applicantName    String
+  email            String
+  phone            String
+  organization     String // PT Pindad, Bio Farma, Telkom Univ, dll.
+  department       String? // Divisi / Departemen / Program Studi
+  position         String? // Jabatan / NIM / Mahasiswa
+  title            String // Judul Usulan Riset / Topik Magang
+  topicCategory    String // Transmisi Satelit, Pemrosesan Sinyal, AI & Vision, IoT & Telemetri, Biomedis, Alutsista & Radar
+  objectives       String   @db.Text
+  proposedDuration String? // 3 Bulan, 6 Bulan, 1 Tahun, dll.
+  proposalFileUrl  String? // URL file TOR / Proposal / CV PDF
+  status           String   @default("PENDING") // PENDING, UNDER_REVIEW, ACCEPTED, REJECTED, COMPLETED
+  adminNotes       String?  @db.Text
+  reviewedBy       String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([trackingCode])
+  @@index([type])
+  @@index([status])
+  @@map("collaboration_proposals")
+}
